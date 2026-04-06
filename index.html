@@ -1,19 +1,507 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatorhats Journal | Custom Snapback Hat & Embroidered Cap Inspiration</title>
+    <meta name="description" content="Discover premium custom snapback hat inspiration, embroidery trends, and styling guides. Explore personalized text caps, embroidered pet photo hats, and custom logo designs.">
+    <meta name="keywords" content="Custom Snapback Hat, Custom Embroidered Snapback Hat, Personalized Text or Logo Cap, Custom Embroidered Hat">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f2fcf5',
+                            100: '#e1f8e8',
+                            200: '#c3eed0',
+                            300: '#94deb0',
+                            400: '#5bc58a',
+                            500: '#34a868',
+                            600: '#268751',
+                            700: '#206b43',
+                            800: '#1d5539',
+                            900: '#194631',
+                            950: '#0c261c',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+        
+        .text-balance {
+            text-wrap: balance;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .serif-heading {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: -0.02em;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-900 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-md border-b border-stone-200 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="https://gatorhats.com/" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 bg-forest-800 rounded-full flex items-center justify-center">
+                            <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+                        </div>
+                        <span class="serif-heading text-2xl font-semibold text-forest-900 group-hover:text-forest-700 transition-colors">Gatorhats</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-600 hover:text-forest-800 font-medium transition-colors">Journal</a>
+                    <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="text-slate-600 hover:text-forest-800 font-medium transition-colors">Shop Caps</a>
+                    <a href="#trends" class="text-slate-600 hover:text-forest-800 font-medium transition-colors">Trends</a>
+                    <a href="#inspiration" class="text-slate-600 hover:text-forest-800 font-medium transition-colors">Inspiration</a>
+                    <a href="https://gatorhats.com/" class="bg-forest-800 text-white px-6 py-2.5 rounded-full font-medium hover:bg-forest-700 transition-all hover:shadow-lg">
+                        Visit Store
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button type="button" onclick="toggleMobileMenu()" class="text-slate-600 hover:text-forest-800 focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-forest-800 hover:bg-forest-50 rounded-md">Journal</a>
+                <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-forest-800 hover:bg-forest-50 rounded-md">Shop Caps</a>
+                <a href="https://gatorhats.com/" class="block px-3 py-3 text-base font-medium text-forest-800 font-semibold">Visit Store →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-900 opacity-95"></div>
+            <img src="http://static.photos/workspace/1200x630/42" alt="Custom embroidered snapback hat workspace" class="w-full h-full object-cover opacity-40 mix-blend-overlay">
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="inline-block text-amber-400 text-sm font-semibold tracking-widest uppercase mb-4">The Art of Personalization</span>
+                <h1 class="serif-heading text-5xl md:text-7xl lg:text-8xl font-medium text-white leading-[0.9] mb-8 text-balance">
+                    Where Style Meets <em class="text-amber-400">Identity</em>
+                </h1>
+                <p class="text-xl md:text-2xl text-stone-200 font-light leading-relaxed mb-10 max-w-2xl text-balance">
+                    Discover the world of custom snapback hats and embroidered caps. From personalized text designs to pet photo memories, explore our curated guide to headwear excellence.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#latest" class="inline-flex items-center gap-2 bg-white text-forest-900 px-8 py-4 rounded-full font-semibold hover:bg-amber-400 hover:text-forest-900 transition-all duration-300">
+                        Read Latest Stories
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="inline-flex items-center gap-2 border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-forest-900 transition-all duration-300">
+                        Design Your Cap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Categories -->
+    <section class="py-16 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <a href="blog-post-3.html" class="group">
+                    <div class="w-16 h-16 mx-auto bg-forest-100 rounded-full flex items-center justify-center mb-3 group-hover:bg-forest-200 transition-colors">
+                        <i data-lucide="heart" class="w-7 h-7 text-forest-800"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 group-hover:text-forest-800">Pet Photo Hats</h3>
+                </a>
+                <a href="blog-post-7.html" class="group">
+                    <div class="w-16 h-16 mx-auto bg-forest-100 rounded-full flex items-center justify-center mb-3 group-hover:bg-forest-200 transition-colors">
+                        <i data-lucide="rotate-180" class="w-7 h-7 text-forest-800"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 group-hover:text-forest-800">Upside Down Text</h3>
+                </a>
+                <a href="blog-post-4.html" class="group">
+                    <div class="w-16 h-16 mx-auto bg-forest-100 rounded-full flex items-center justify-center mb-3 group-hover:bg-forest-200 transition-colors">
+                        <i data-lucide="briefcase" class="w-7 h-7 text-forest-800"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 group-hover:text-forest-800">Business Logos</h3>
+                </a>
+                <a href="blog-post-8.html" class="group">
+                    <div class="w-16 h-16 mx-auto bg-forest-100 rounded-full flex items-center justify-center mb-3 group-hover:bg-forest-200 transition-colors">
+                        <i data-lucide="users" class="w-7 h-7 text-forest-800"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 group-hover:text-forest-800">Team & Events</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Stories Grid -->
+    <section id="latest" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <span class="text-forest-700 font-semibold tracking-wider text-sm uppercase">The Journal</span>
+                    <h2 class="serif-heading text-4xl md:text-5xl font-medium text-slate-900 mt-2">Latest Stories</h2>
+                </div>
+                <div class="hidden md:block h-px bg-stone-300 flex-1 mb-4 ml-12"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                
+                <!-- Featured Post Large -->
+                <article class="lg:col-span-2 lg:row-span-2 group cursor-pointer">
+                    <a href="blog-post-1.html" class="block h-full">
+                        <div class="relative h-full min-h-[400px] lg:min-h-[600px] rounded-2xl overflow-hidden bg-stone-200">
+                            <img src="http://static.photos/fashion/1024x576/88" alt="2026 Custom Snapback Hat Trends" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 gradient-overlay"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                                <span class="inline-block bg-amber-400 text-forest-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Trending</span>
+                                <h3 class="serif-heading text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-4 leading-tight">2026 Custom Snapback Hat Trends You Need to Know</h3>
+                                <p class="text-stone-200 text-lg mb-4 line-clamp-2">Discover the emerging styles, color palettes, and embroidery techniques defining the future of personalized headwear.</p>
+                                <span class="inline-flex items-center text-white font-medium group-hover:gap-2 transition-all">
+                                    Read Article <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-2.html" class="block">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="http://static.photos/workspace/640x360/55" alt="Design Custom Embroidered Snapback" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Design Guide</span>
+                            <h3 class="serif-heading text-2xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">How to Design Your Own Custom Embroidered Snapback Hat</h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">A comprehensive walkthrough from concept to finished product, mastering the art of <a href="https://gatorhats.com/products/custom-embroidered-snapback-hat-personalized-text-or-logo-cap" class="text-forest-700 hover:underline">custom embroidered snapback hat</a> creation.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-3.html" class="block">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="http://static.photos/pet/640x360/22" alt="Custom Embroidered Pet Photo Hat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Gift Ideas</span>
+                            <h3 class="serif-heading text-2xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Custom Embroidered Pet Photo Hats: The Most Emotional Gift Idea</h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">Transform beloved pet portraits into wearable memories with our <a href="https://gatorhats.com/" class="text-forest-700 hover:underline">custom embroidery</a> techniques.</p>
+                        </div>
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- Secondary Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mt-12">
+                
+                <!-- Post 4 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-4.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/office/640x360/77" alt="Personalized Logo Snapback for Business" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Business</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Personalized Logo Snapback Hats for Small Businesses</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Elevate brand visibility with <a href="https://gatorhats.com/products/personalized-snapback-hat-custom-embroidered-logo-cap" class="text-forest-700 hover:underline">personalized text or logo caps</a> that make lasting impressions.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 5 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-5.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/street/640x360/33" alt="Streetwear Custom Snapback" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Style</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Best Custom Snapback Hats for Streetwear</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Curating the perfect <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="text-forest-700 hover:underline">custom snapback hat</a> looks for urban fashion enthusiasts.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 6 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-6.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/textures/640x360/91" alt="Creative Text Embroidery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Creativity</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Creative Text Ideas for Custom Embroidered Snapbacks</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">From witty phrases to meaningful quotes, explore typography that transforms your <a href="https://gatorhats.com/products/custom-embroidered-snapback-hat-personalized-text-or-logo-cap" class="text-forest-700 hover:underline">custom embroidered hat</a>.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 7 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-7.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/minimal/640x360/66" alt="Upside Down Text Snapback" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Trending</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Upside Down Text Snapback Hats</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Why everyone is loving the inverted aesthetic of <a href="https://gatorhats.com/products/upside-down-text-snapback-hat-custom-embroidered-cap" class="text-forest-700 hover:underline">upside down text snapback hats</a>.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 8 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-8.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/event/640x360/44" alt="Bachelorette Team Snapback" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Events</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Custom Bachelorette and Team Snapback Hats</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Make celebrations memorable with <a href="https://gatorhats.com/products/custom-embroidered-bachelorette-snapback-hat-team-bride-cap" class="text-forest-700 hover:underline">custom embroidered bachelorette snapback hats</a>.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 9 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-9.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/gift/640x360/99" alt="Personalized Embroidered Gift Hat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Gifting</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Personalized Embroidered Hats as Unique Gifts</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Birthday and holiday gifting reimagined through <a href="https://gatorhats.com/products/personalized-embroidered-snapback-hat-custom-text-or-logo" class="text-forest-700 hover:underline">personalized embroidered snapback hats</a>.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 10 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200">
+                    <a href="blog-post-10.html" class="block">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="http://static.photos/fashion/640x360/11" alt="Perfect Custom Snapback Guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Guide</span>
+                            <h3 class="serif-heading text-xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Choosing the Perfect Custom Snapback Hat</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2">Style, fit and quality considerations for your next <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="text-forest-700 hover:underline">custom snapback</a> purchase.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 11 -->
+                <article class="group cursor-pointer hover-lift bg-white rounded-2xl overflow-hidden border border-stone-200 lg:col-span-2">
+                    <a href="blog-post-11.html" class="block md:flex">
+                        <div class="relative h-56 md:h-auto md:w-1/2 overflow-hidden">
+                            <img src="http://static.photos/sport/640x360/28" alt="Sports Team Custom Embroidered Hats" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 md:w-1/2 flex flex-col justify-center">
+                            <span class="text-forest-700 text-xs font-semibold uppercase tracking-wider">Teams</span>
+                            <h3 class="serif-heading text-2xl font-medium text-slate-900 mt-2 mb-3 group-hover:text-forest-800 transition-colors">Custom Embroidered Hats for Sports Teams, Clubs, and Groups</h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">Building unity and identity through coordinated <a href="https://gatorhats.com/products/personalized-snapback-hat-custom-embroidered-logo-cap" class="text-forest-700 hover:underline">custom embroidered hats</a> for organized groups.</p>
+                            <span class="inline-flex items-center text-forest-800 font-medium mt-4 group-hover:gap-2 transition-all">
+                                Read Article <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-24 bg-forest-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-2 border-amber-400"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-forest-800"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <i data-lucide="mail" class="w-12 h-12 text-amber-400 mx-auto mb-6"></i>
+            <h2 class="serif-heading text-4xl md:text-5xl font-medium text-white mb-6">Stories That Inspire</h2>
+            <p class="text-forest-200 text-lg mb-10 max-w-2xl mx-auto">Join our community for exclusive styling tips, new product announcements, and behind-the-scenes looks at custom embroidery craftsmanship.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full bg-white/10 border border-forest-700 text-white placeholder-forest-300 focus:outline-none focus:ring-2 focus:ring-amber-400 backdrop-blur-sm">
+                <button type="submit" class="px-8 py-4 bg-amber-400 text-forest-900 font-semibold rounded-full hover:bg-amber-300 transition-colors">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-forest-400 text-sm mt-4">No spam, ever. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- About Snippet -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-forest-700 font-semibold tracking-wider text-sm uppercase">About Gatorhats</span>
+                    <h2 class="serif-heading text-4xl md:text-5xl font-medium text-slate-900 mt-4 mb-6">Crafting Identity, One Stitch at a Time</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                        At <a href="https://gatorhats.com/" class="text-forest-800 font-semibold hover:underline">Gatorhats</a>, we believe that headwear is more than an accessory—it's a statement. Our <a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="text-forest-800 font-semibold hover:underline">custom snapback hats</a> combine premium materials with precision embroidery to create pieces that tell your unique story.
+                    </p>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                        From <a href="https://gatorhats.com/products/custom-embroidered-snapback-hat-personalized-text-or-logo-cap" class="text-forest-800 font-semibold hover:underline">custom embroidered snapback hats</a> featuring beloved pets to corporate logo caps that elevate brand presence, we specialize in transforming ideas into wearable art.
+                    </p>
+                    <a href="https://gatorhats.com/" class="inline-flex items-center gap-2 text-forest-800 font-semibold hover:gap-3 transition-all">
+                        Visit Our Store <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden">
+                        <img src="http://static.photos/workspace/640x800/15" alt="Custom embroidery workspace" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden md:block">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                                <i data-lucide=" award" class="w-6 h-6 text-forest-800"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900">Premium Quality</p>
+                                <p class="text-sm text-slate-500">Since 2018</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm">Each stitch crafted with precision and care using industry-leading techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-forest-800 rounded-full flex items-center justify-center">
+                            <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+                        </div>
+                        <span class="serif-heading text-xl font-semibold text-white">Gatorhats</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 max-w-sm">Premium custom embroidered snapback hats designed for individuals, teams, and brands who value quality craftsmanship and personal expression.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-forest-800 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-forest-800 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-forest-800 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://gatorhats.com/" class="hover:text-amber-400 transition-colors">Home</a></li>
+                        <li><a href="index.html" class="hover:text-amber-400 transition-colors">Journal</a></li>
+                        <li><a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="hover:text-amber-400 transition-colors">Shop</a></li>
+                        <li><a href="#newsletter" class="hover:text-amber-400 transition-colors">Newsletter</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="hover:text-amber-400 transition-colors"><a href="https://gatorhats.com/products/custom-snapback-hat-embroidered-text-or-logo-cap" class="hover:text-amber-400 transition-colors">Custom Snapbacks</a></a></li>
+                        <li><a href="https://gatorhats.com/products/personalized-embroidered-snapback-hat-custom-text-or-logo" class="hover:text-amber-400 transition-colors">Pet Photo Hats</a></li>
+                        <li><a href="https://gatorhats.com/products/upside-down-text-snapback-hat-custom-embroidered-cap" class="hover:text-amber-400 transition-colors">Upside Down Text</a></li>
+                        <li><a href="https://gatorhats.com/products/custom-embroidered-bachelorette-snapback-hat-team-bride-cap" class="hover:text-amber-400 transition-colors">Team Caps</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2024 Gatorhats. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
 </html>

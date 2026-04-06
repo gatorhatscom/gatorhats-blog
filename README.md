@@ -1,10 +1,13 @@
 ---
-title: Gatorhats Editorial Journal Ihx4j
-emoji: 💻
-colorFrom: green
-colorTo: pink
+title: Gatorhats Editorial Journal 🎩
+colorFrom: pink
+colorTo: red
 sdk: static
-pinned: false
+emoji: 💡
+tags:
+  - deepsite-v4
 ---
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+# Gatorhats Editorial Journal 🎩
+
+This project has been created with [DeepSite](https://deepsite.hf.co) AI Vibe Coding.
